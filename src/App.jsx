@@ -39,6 +39,11 @@ const SettingsPage = lazy(() =>
 const TrackPage = lazy(() =>
   import('./pages/track/TrackPage').then((m) => ({ default: m.TrackPage }))
 );
+// Standalone 3D demo (yaar/demo-3d): three.js lives ONLY in this
+// route's lazy chunk — nothing on the main bundle path imports it.
+const Demo3DPage = lazy(() =>
+  import('./pages/Demo3DPage').then((m) => ({ default: m.Demo3DPage }))
+);
 
 // Route Guard for Authenticated Users
 const ProtectedRoute = ({ children }) => {
@@ -70,6 +75,7 @@ function App() {
                 <Routes>
                   <Route path="/" element={<Home />} />
                   <Route path="/catalog" element={<CatalogPage />} />
+                  <Route path="/demo-3d" element={<Demo3DPage />} />
                   <Route path="/order-creator" element={<OrderCreatorPage />} />
                   <Route path="/login" element={<LoginPage />} />
                   <Route path="/signup" element={<SignupPage />} />
