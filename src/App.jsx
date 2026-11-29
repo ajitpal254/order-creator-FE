@@ -39,6 +39,15 @@ const SettingsPage = lazy(() =>
 const TrackPage = lazy(() =>
   import('./pages/track/TrackPage').then((m) => ({ default: m.TrackPage }))
 );
+// Stripe Checkout return pages (review fix H5): the backend redirects
+// the buyer's browser here after card checkout, so they are public
+// routes (no ProtectedRoute) and make no API calls themselves.
+const PaymentSuccessPage = lazy(() =>
+  import('./pages/payments/PaymentSuccessPage').then((m) => ({ default: m.PaymentSuccessPage }))
+);
+const PaymentCancelledPage = lazy(() =>
+  import('./pages/payments/PaymentCancelledPage').then((m) => ({ default: m.PaymentCancelledPage }))
+);
 // Standalone 3D demo (yaar/demo-3d): three.js lives ONLY in this
 // route's lazy chunk — nothing on the main bundle path imports it.
 const Demo3DPage = lazy(() =>
@@ -83,6 +92,12 @@ function App() {
                   {/* Public shipment tracking (v0.6 F2): the token in
                       the URL is the credential — no ProtectedRoute. */}
                   <Route path="/track/:token" element={<TrackPage />} />
+                  {/* Stripe Checkout returns (review fix H5): public —
+                      Stripe sends the browser here, possibly before the
+                      session is restored; the pages only read the
+                      ?paymentId= param the backend appends. */}
+                  <Route path="/payment-success" element={<PaymentSuccessPage />} />
+                  <Route path="/payment-cancelled" element={<PaymentCancelledPage />} />
 
                   {/* Protected Buyer Routes */}
                   <Route
