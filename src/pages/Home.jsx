@@ -81,6 +81,10 @@ export const Home = () => {
                 <Layers size={20} />
                 <span>Explore Catalog</span>
               </Link>
+              <Link to="/demo-3d" className="btn btn-outline btn-lg">
+                <Box size={20} />
+                <span>Experience it in 3D</span>
+              </Link>
             </div>
           </div>
         </div>
