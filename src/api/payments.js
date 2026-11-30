@@ -6,7 +6,7 @@ import { apiRequest } from './client';
 //        method 'bank_transfer' -> { payment, instructions }
 //        card with no gateway configured -> HTTP 503, body code
 //        'PAYMENTS_NOT_CONFIGURED' (the caller falls back to bank transfer)
-//   POST /api/payments/:id/proof          multipart, form field 'file'
+//   POST /api/payments/:id/proof          multipart, form field 'proof'
 //   POST /api/payments/:id/confirm        (staff only)
 //   POST /api/payments/:id/reject         { reason } (staff only)
 //   GET  /api/payments/order/:orderId     -> payments list
@@ -40,7 +40,7 @@ export const paymentsApi = {
   uploadProof: (paymentId, file, onProgress) =>
     new Promise((resolve, reject) => {
       const formData = new FormData();
-      formData.append('file', file);
+      formData.append('proof', file);
 
       const xhr = new XMLHttpRequest();
       xhr.open('POST', `${API_BASE}/payments/${paymentId}/proof`);

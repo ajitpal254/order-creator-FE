@@ -189,7 +189,7 @@ describe('PayPanel — 503 PAYMENTS_NOT_CONFIGURED fallback + proof upload', () 
     expect(xhr.url).toContain('/payments/pay-bank-1/proof');
     expect(xhr.headers.Authorization).toBe('Bearer test-token');
     expect(xhr.body).toBeInstanceOf(FormData);
-    expect(xhr.body.get('file')).toBe(file);
+    expect(xhr.body.get('proof')).toBe(file);
 
     vi.unstubAllGlobals();
   });
