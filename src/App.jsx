@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from './lib/queryClient.js';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -8,6 +8,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { AssistantWidget } from './components/assistant/AssistantWidget';
 import { PageLoader } from './components/PageLoader';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { NotFound } from './pages/NotFound';
 
 // Eager: common landing + auth paths
@@ -71,6 +72,15 @@ const AdminRoute = ({ children }) => {
   return children;
 };
 
+// Error boundary scoped to the routed content only: the navbar and
+// footer sit outside it, so a page crash (or a stale lazy chunk after
+// a deploy) shows the fallback inside the shell instead of blanking
+// the app. resetKey = pathname auto-resets the boundary on navigation.
+const RouteBoundary = ({ children }) => {
+  const location = useLocation();
+  return <ErrorBoundary resetKey={location.pathname}>{children}</ErrorBoundary>;
+};
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -80,6 +90,7 @@ function App() {
           <div className="app-wrapper">
             <Navbar />
             <main className="main-content">
+              <RouteBoundary>
               <Suspense fallback={<PageLoader />}>
                 <Routes>
                   <Route path="/" element={<Home />} />
@@ -147,6 +158,7 @@ function App() {
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>
+              </RouteBoundary>
             </main>
             <Footer />
             {/* Assistant chat (v0.7 FEAT-16): renders only for
