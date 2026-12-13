@@ -75,7 +75,7 @@ describe('Route guards', () => {
     // shapes so the page can mount. Stats/users already tolerate failure via
     // .catch in the page, orders/products/attributes need real handlers.
     server.use(
-      http.get(`${API_BASE}/orders/stats/summary`, () =>
+      http.get(`${API_BASE}/orders/stats/overview`, () =>
         HttpResponse.json({ success: true, data: {} })
       ),
       http.get(`${API_BASE}/orders`, () =>

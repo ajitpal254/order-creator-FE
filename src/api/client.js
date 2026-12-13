@@ -226,7 +226,7 @@ export const orderApi = {
       method: 'PATCH',
       body: JSON.stringify(payload),
     }),
-  getStats: () => apiRequest('/orders/stats/summary'),
+  getStats: () => apiRequest('/orders/stats/overview'),
   // PDFs are downloaded ONLY via downloadPdf below: an authenticated fetch
   // (Authorization header) turned into a blob object URL. The access token
   // must never travel in a URL query string (SEC-03) — it would leak into
