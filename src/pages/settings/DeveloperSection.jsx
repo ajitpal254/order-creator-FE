@@ -28,6 +28,7 @@ import {
 } from '../../hooks/useDeveloper';
 import { Modal } from '../../components/Modal';
 import { formatDate, formatDateTime } from '../../i18n/format';
+import './developer.css';
 
 // Developer settings (v1.0 F1): per-user API keys + webhook subscriptions.
 // Plaintext keys and webhook signing secrets are returned by the API ONCE
@@ -35,54 +36,6 @@ import { formatDate, formatDateTime } from '../../i18n/format';
 // prominent callout, and are cleared on dismiss or unmount (navigation) —
 // they are never stored anywhere else.
 // Follows the CompaniesSection glass-card + banner pattern.
-
-const errorBannerStyle = {
-  backgroundColor: 'rgba(239, 68, 68, 0.15)',
-  border: '1px solid rgba(239, 68, 68, 0.35)',
-  color: '#F87171',
-  padding: '0.85rem',
-  borderRadius: 'var(--radius-md)',
-  marginBottom: '1rem',
-  display: 'flex',
-  alignItems: 'center',
-  gap: '0.6rem',
-  fontSize: '0.85rem',
-};
-
-const successBannerStyle = {
-  ...errorBannerStyle,
-  backgroundColor: 'rgba(34, 197, 94, 0.15)',
-  border: '1px solid rgba(34, 197, 94, 0.35)',
-  color: '#4ADE80',
-};
-
-const rowStyle = {
-  backgroundColor: '#111827',
-  border: '1px solid var(--border-subtle)',
-  borderRadius: 'var(--radius-md)',
-  padding: '0.85rem 1rem',
-};
-
-const secretBoxStyle = {
-  userSelect: 'all',
-  wordBreak: 'break-all',
-  backgroundColor: 'var(--bg-surface, #0F172A)',
-  border: '1px solid var(--border-subtle)',
-  borderRadius: 'var(--radius-md)',
-  padding: '0.75rem',
-  fontFamily: 'monospace',
-  fontSize: '0.85rem',
-  color: '#FFFFFF',
-};
-
-const checkboxLabelStyle = {
-  display: 'flex',
-  alignItems: 'center',
-  gap: '0.5rem',
-  color: 'var(--text-secondary)',
-  fontSize: '0.9rem',
-  cursor: 'pointer',
-};
 
 const EXAMPLE_PAYLOAD = `{
   "id": "evt_9f2c1a",
@@ -154,12 +107,11 @@ const OneTimeSecretCallout = ({ label, value, onDismiss }) => {
       <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginBottom: '0.75rem' }}>
         Copy it now and store it somewhere safe. You won&apos;t see this again.
       </p>
-      <div style={{ ...secretBoxStyle, marginBottom: '0.75rem' }}>{value}</div>
+      <div className="dv-secret dv-secret--mb">{value}</div>
       <button
         type="button"
         onClick={handleCopy}
-        className="btn btn-secondary btn-sm"
-        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+        className="btn btn-secondary btn-sm dv-inline"
       >
         <Copy size={14} />
         <span>{copied ? 'Copied!' : 'Copy'}</span>
@@ -175,7 +127,7 @@ const DeliveriesList = ({ webhookId }) => {
 
   if (deliveriesQuery.isLoading) {
     return (
-      <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+      <p className="dv-muted-sm">
         Loading deliveries…
       </p>
     );
@@ -189,7 +141,7 @@ const DeliveriesList = ({ webhookId }) => {
   }
   if (deliveries.length === 0) {
     return (
-      <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+      <p className="dv-muted-sm">
         No deliveries yet for this subscription.
       </p>
     );
@@ -212,14 +164,14 @@ const DeliveriesList = ({ webhookId }) => {
             borderRadius: 'var(--radius-md)',
           }}
         >
-          <b style={{ color: '#FFFFFF' }}>{delivery.event}</b>
-          <span style={{ color: 'var(--text-secondary)' }}>
+          <b className="dv-strong">{delivery.event}</b>
+          <span className="dv-text-secondary">
             Status: {delivery.status}
           </span>
-          <span style={{ color: 'var(--text-secondary)' }}>
+          <span className="dv-text-secondary">
             Attempts: {delivery.attempts}
           </span>
-          <span style={{ color: 'var(--text-secondary)' }}>
+          <span className="dv-text-secondary">
             HTTP {delivery.lastStatusCode ?? '—'}
           </span>
           <span style={{ color: 'var(--text-muted)' }}>
@@ -369,13 +321,13 @@ export const DeveloperSection = () => {
       </p>
 
       {error && (
-        <div style={errorBannerStyle} role="alert">
+        <div className="dv-banner dv-banner--error" role="alert">
           <AlertCircle size={18} style={{ flexShrink: 0 }} />
           <span>{error}</span>
         </div>
       )}
       {message && (
-        <div style={successBannerStyle}>
+        <div className="dv-banner dv-banner--success">
           <CheckCircle2 size={18} style={{ flexShrink: 0 }} />
           <span>{message}</span>
         </div>
@@ -383,31 +335,26 @@ export const DeveloperSection = () => {
 
       {/* ---- How it works (static docs blurb) ---- */}
       <div
-        style={{
-          ...rowStyle,
-          marginBottom: '1.5rem',
-          fontSize: '0.85rem',
-          color: 'var(--text-secondary)',
-        }}
+        className="dv-row dv-note"
       >
-        <p style={{ marginBottom: '0.5rem' }}>
-          <b style={{ color: '#FFFFFF' }}>Authenticate</b> by sending your API
+        <p className="dv-mb-sm">
+          <b className="dv-strong">Authenticate</b> by sending your API
           key on every request in the <code>X-API-Key</code> header:
         </p>
-        <pre style={{ ...secretBoxStyle, marginBottom: '0.75rem', whiteSpace: 'pre-wrap' }}>
+        <pre className="dv-secret dv-secret--mb dv-secret--wrap">
           {'X-API-Key: hao_live_…'}
         </pre>
-        <p style={{ marginBottom: '0.5rem' }}>
-          <b style={{ color: '#FFFFFF' }}>Verify webhooks:</b> each delivery is
+        <p className="dv-mb-sm">
+          <b className="dv-strong">Verify webhooks:</b> each delivery is
           signed with your subscription&apos;s signing secret. The signature
           arrives in the <code>X-HAO-Signature</code> header as an HMAC-SHA256
           hex digest of the raw request body — recompute it and compare
           before trusting the payload.
         </p>
-        <p style={{ marginBottom: '0.5rem' }}>
-          <b style={{ color: '#FFFFFF' }}>Example webhook payload:</b>
+        <p className="dv-mb-sm">
+          <b className="dv-strong">Example webhook payload:</b>
         </p>
-        <pre style={{ ...secretBoxStyle, whiteSpace: 'pre-wrap', margin: 0 }}>
+        <pre className="dv-secret dv-secret--wrap dv-secret--flush">
           {EXAMPLE_PAYLOAD}
         </pre>
       </div>
@@ -450,13 +397,13 @@ export const DeveloperSection = () => {
             required
           />
         </div>
-        <fieldset style={{ border: 'none', padding: 0, margin: '0 0 1rem' }}>
-          <legend className="form-label" style={{ marginBottom: '0.5rem' }}>
+        <fieldset className="dv-fieldset">
+          <legend className="form-label dv-mb-sm">
             Scopes
           </legend>
-          <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
+          <div className="dv-check-row">
             {API_KEY_SCOPES.map((scope) => (
-              <label key={scope} style={checkboxLabelStyle}>
+              <label key={scope} className="dv-check">
                 <input
                   type="checkbox"
                   checked={keyScopes.includes(scope)}
@@ -469,9 +416,8 @@ export const DeveloperSection = () => {
         </fieldset>
         <button
           type="submit"
-          className="btn btn-primary"
+          className="btn btn-primary dv-inline"
           disabled={createKey.isPending || !keyName.trim()}
-          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
         >
           <Plus size={16} />
           <span>{createKey.isPending ? 'Creating...' : 'Create API key'}</span>
@@ -479,12 +425,12 @@ export const DeveloperSection = () => {
       </form>
 
       {keysQuery.isLoading ? (
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
+        <p className="dv-muted-lg">
           Loading API keys…
         </p>
       ) : keysQuery.isError ? (
         <div style={{ marginBottom: '1.5rem' }}>
-          <p style={{ color: '#F87171', fontSize: '0.9rem', marginBottom: '0.75rem' }}>
+          <p className="dv-error-text">
             {keysQuery.error?.message || 'Failed to load API keys.'}
           </p>
           <button type="button" onClick={() => keysQuery.refetch()} className="btn btn-secondary btn-sm">
@@ -492,7 +438,7 @@ export const DeveloperSection = () => {
           </button>
         </div>
       ) : apiKeys.length === 0 ? (
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
+        <p className="dv-muted-lg">
           No API keys yet. Create one above to get started.
         </p>
       ) : (
@@ -502,14 +448,7 @@ export const DeveloperSection = () => {
             return (
               <div
                 key={id}
-                style={{
-                  ...rowStyle,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '1rem',
-                  flexWrap: 'wrap',
-                }}
+                className="dv-row dv-row--split dv-row--wrap"
               >
                 <div>
                   <b style={{ color: '#FFFFFF', fontSize: '0.95rem' }}>{apiKey.name}</b>
@@ -531,10 +470,9 @@ export const DeveloperSection = () => {
                 </div>
                 <button
                   type="button"
-                  className="btn btn-danger btn-sm"
+                  className="btn btn-danger btn-sm dv-inline dv-inline--tight"
                   disabled={revokeKey.isPending}
                   onClick={() => setKeyToRevoke(apiKey)}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
                 >
                   <Trash2 size={14} />
                   <span>Revoke</span>
@@ -583,13 +521,13 @@ export const DeveloperSection = () => {
             required
           />
         </div>
-        <fieldset style={{ border: 'none', padding: 0, margin: '0 0 1rem' }}>
-          <legend className="form-label" style={{ marginBottom: '0.5rem' }}>
+        <fieldset className="dv-fieldset">
+          <legend className="form-label dv-mb-sm">
             Events
           </legend>
-          <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
+          <div className="dv-check-row">
             {WEBHOOK_EVENTS.map((event) => (
-              <label key={event} style={checkboxLabelStyle}>
+              <label key={event} className="dv-check">
                 <input
                   type="checkbox"
                   checked={webhookEvents.includes(event)}
@@ -602,9 +540,8 @@ export const DeveloperSection = () => {
         </fieldset>
         <button
           type="submit"
-          className="btn btn-primary"
+          className="btn btn-primary dv-inline"
           disabled={createWebhook.isPending || !webhookUrl.trim()}
-          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
         >
           <Plus size={16} />
           <span>{createWebhook.isPending ? 'Adding...' : 'Add webhook'}</span>
@@ -615,7 +552,7 @@ export const DeveloperSection = () => {
         <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Loading webhooks…</p>
       ) : webhooksQuery.isError ? (
         <div>
-          <p style={{ color: '#F87171', fontSize: '0.9rem', marginBottom: '0.75rem' }}>
+          <p className="dv-error-text">
             {webhooksQuery.error?.message || 'Failed to load webhooks.'}
           </p>
           <button type="button" onClick={() => webhooksQuery.refetch()} className="btn btn-secondary btn-sm">
@@ -632,7 +569,7 @@ export const DeveloperSection = () => {
             const id = getDeveloperId(webhook);
             const expanded = Boolean(expandedDeliveries[id]);
             return (
-              <div key={id} style={rowStyle}>
+              <div key={id} className="dv-row">
                 <div
                   style={{
                     display: 'flex',
@@ -668,20 +605,18 @@ export const DeveloperSection = () => {
                   <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                     <button
                       type="button"
-                      className="btn btn-secondary btn-sm"
+                      className="btn btn-secondary btn-sm dv-inline dv-inline--tight"
                       onClick={() => toggleDeliveries(id)}
                       aria-expanded={expanded}
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
                     >
                       {expanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
                       <span>Deliveries</span>
                     </button>
                     <button
                       type="button"
-                      className="btn btn-danger btn-sm"
+                      className="btn btn-danger btn-sm dv-inline dv-inline--tight"
                       disabled={deleteWebhook.isPending}
                       onClick={() => handleDeleteWebhook(webhook)}
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
                     >
                       <Trash2 size={14} />
                       <span>Delete</span>
@@ -708,7 +643,7 @@ export const DeveloperSection = () => {
       >
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1.25rem' }}>
           Revoke the key{' '}
-          <b style={{ color: '#FFFFFF' }}>{keyToRevoke?.name}</b> (
+          <b className="dv-strong">{keyToRevoke?.name}</b> (
           <span style={{ fontFamily: 'monospace' }}>{keyToRevoke?.prefix}</span>)?
           Anything using this key will stop working immediately. This cannot
           be undone.

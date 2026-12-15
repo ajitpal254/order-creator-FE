@@ -1,0 +1,65 @@
+﻿/* Settings > Developer (API keys + webhooks) */
+.dv-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem;
+  margin-bottom: var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+}
+.dv-banner--error {
+  background-color: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #F87171;
+}
+.dv-banner--success {
+  background-color: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #4ADE80;
+}
+
+.dv-row {
+  background-color: #111827;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.85rem var(--space-md);
+}
+.dv-row--split { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); }
+.dv-row--wrap { flex-wrap: wrap; }
+.dv-note { margin-bottom: var(--space-lg); font-size: var(--text-sm); color: var(--text-secondary); }
+
+.dv-secret {
+  user-select: all;
+  word-break: break-all;
+  background-color: var(--bg-surface, #0F172A);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  font-family: monospace;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+.dv-secret--mb { margin-bottom: 0.75rem; }
+.dv-secret--wrap { white-space: pre-wrap; }
+.dv-secret--flush { margin: 0; }
+
+.dv-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.dv-check-row { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.dv-fieldset { border: none; padding: 0; margin: 0 0 var(--space-md); }
+
+.dv-inline { display: inline-flex; align-items: center; gap: var(--space-sm); }
+.dv-inline--tight { gap: 0.4rem; }
+.dv-mb-sm { margin-bottom: var(--space-sm); }
+.dv-text-secondary { color: var(--text-secondary); }
+.dv-strong { color: var(--text-primary); }
+.dv-error-text { color: #F87171; font-size: 0.9rem; margin-bottom: 0.75rem; }
+.dv-muted-lg { color: var(--text-muted); font-size: 0.9rem; margin-bottom: var(--space-lg); }
+.dv-muted-sm { color: var(--text-muted); font-size: var(--text-sm); }
