@@ -108,7 +108,7 @@ const OneTimeSecretCallout = ({ label, value, onDismiss }) => {
       <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginBottom: '0.75rem' }}>
         Copy it now and store it somewhere safe. You won&apos;t see this again.
       </p>
-      <div className="dv-secret dv-secret--mb">{value}</div>
+      <div className="ui-secret ui-secret--mb">{value}</div>
       <button
         type="button"
         onClick={handleCopy}
@@ -342,7 +342,7 @@ export const DeveloperSection = () => {
           <b className="dv-strong">Authenticate</b> by sending your API
           key on every request in the <code>X-API-Key</code> header:
         </p>
-        <pre className="dv-secret dv-secret--mb dv-secret--wrap">
+        <pre className="ui-secret ui-secret--mb ui-secret--wrap">
           {'X-API-Key: hao_live_…'}
         </pre>
         <p className="dv-mb-sm">
@@ -355,7 +355,7 @@ export const DeveloperSection = () => {
         <p className="dv-mb-sm">
           <b className="dv-strong">Example webhook payload:</b>
         </p>
-        <pre className="dv-secret dv-secret--wrap dv-secret--flush">
+        <pre className="ui-secret ui-secret--wrap ui-secret--flush">
           {EXAMPLE_PAYLOAD}
         </pre>
       </div>

@@ -1,18 +1,4 @@
 /* Settings > Developer (API keys + webhooks) */
-.dv-secret {
-  user-select: all;
-  word-break: break-all;
-  background-color: var(--bg-surface, #0F172A);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 0.75rem;
-  font-family: monospace;
-  font-size: var(--text-sm);
-  color: var(--text-primary);
-}
-.dv-secret--mb { margin-bottom: 0.75rem; }
-.dv-secret--wrap { white-space: pre-wrap; }
-.dv-secret--flush { margin: 0; }
 
 .dv-check {
   display: flex;

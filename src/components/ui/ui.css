@@ -62,3 +62,18 @@
 .ui-flush { margin: 0; }
 .ui-stack { display: flex; flex-direction: column; gap: var(--space-sm); }
 .ui-noshrink { flex-shrink: 0; }
+.ui-secret {
+  user-select: all;
+  word-break: break-all;
+  background-color: var(--bg-surface, #0F172A);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  font-family: monospace;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+.ui-secret--mb { margin-bottom: 0.75rem; }
+.ui-secret--wrap { white-space: pre-wrap; }
+.ui-secret--flush { margin: 0; }
+.ui-secret--center { text-align: center; }
