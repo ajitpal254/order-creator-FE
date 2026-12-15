@@ -1,0 +1,32 @@
+﻿.ui-card {
+  padding: var(--space-lg);
+}
+.ui-card--compact {
+  padding: 1.25rem;
+}
+
+.ui-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: var(--space-xl);
+}
+.ui-stat__label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.ui-stat__value {
+  font-size: 1.8rem;
+  font-weight: 900;
+  margin-top: var(--space-xs);
+  color: var(--text-primary);
+}
+.ui-stat__hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.ui-stat--amber .ui-stat__value { color: var(--accent-amber); }
+.ui-stat--blue .ui-stat__value { color: var(--accent-blue); }
+.ui-stat--green .ui-stat__value { color: var(--accent-emerald); }
+.ui-stat--red .ui-stat__value { color: #F87171; }
