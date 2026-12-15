@@ -29,6 +29,7 @@ import {
 import { Modal } from '../../components/Modal';
 import { formatDate, formatDateTime } from '../../i18n/format';
 import './developer.css';
+import '../../components/ui/ui.css';
 
 // Developer settings (v1.0 F1): per-user API keys + webhook subscriptions.
 // Plaintext keys and webhook signing secrets are returned by the API ONCE
@@ -321,13 +322,13 @@ export const DeveloperSection = () => {
       </p>
 
       {error && (
-        <div className="dv-banner dv-banner--error" role="alert">
+        <div className="ui-banner ui-banner--error" role="alert">
           <AlertCircle size={18} style={{ flexShrink: 0 }} />
           <span>{error}</span>
         </div>
       )}
       {message && (
-        <div className="dv-banner dv-banner--success">
+        <div className="ui-banner ui-banner--success">
           <CheckCircle2 size={18} style={{ flexShrink: 0 }} />
           <span>{message}</span>
         </div>
@@ -335,7 +336,7 @@ export const DeveloperSection = () => {
 
       {/* ---- How it works (static docs blurb) ---- */}
       <div
-        className="dv-row dv-note"
+        className="ui-row dv-note"
       >
         <p className="dv-mb-sm">
           <b className="dv-strong">Authenticate</b> by sending your API
@@ -448,7 +449,7 @@ export const DeveloperSection = () => {
             return (
               <div
                 key={id}
-                className="dv-row dv-row--split dv-row--wrap"
+                className="ui-row ui-row--split ui-row--wrap"
               >
                 <div>
                   <b style={{ color: '#FFFFFF', fontSize: '0.95rem' }}>{apiKey.name}</b>
@@ -569,7 +570,7 @@ export const DeveloperSection = () => {
             const id = getDeveloperId(webhook);
             const expanded = Boolean(expandedDeliveries[id]);
             return (
-              <div key={id} className="dv-row">
+              <div key={id} className="ui-row">
                 <div
                   style={{
                     display: 'flex',

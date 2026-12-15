@@ -23,6 +23,8 @@ import {
 } from '../../hooks/useCompanies';
 import { ApprovalOrderRow } from '../../components/buyer/ApprovalOrderRow';
 import { ApprovalStatusChip } from '../../components/buyer/ApprovalStatusChip';
+import '../../components/ui/ui.css';
+import './companies.css';
 
 // Companies manager (v0.9 F3): create a company, see "my companies" with
 // my role in each, manage members (owner/admin), edit spend limit +
@@ -30,48 +32,16 @@ import { ApprovalStatusChip } from '../../components/buyer/ApprovalStatusChip';
 // orders with approvalStatus 'pending' get Approve / Reject actions.
 // Follows the AddressesSection glass-card + banner pattern.
 
-const errorBannerStyle = {
-  backgroundColor: 'rgba(239, 68, 68, 0.15)',
-  border: '1px solid rgba(239, 68, 68, 0.35)',
-  color: '#F87171',
-  padding: '0.85rem',
-  borderRadius: 'var(--radius-md)',
-  marginBottom: '1rem',
-  display: 'flex',
-  alignItems: 'center',
-  gap: '0.6rem',
-  fontSize: '0.85rem',
-};
-
-const successBannerStyle = {
-  ...errorBannerStyle,
-  backgroundColor: 'rgba(34, 197, 94, 0.15)',
-  border: '1px solid rgba(34, 197, 94, 0.35)',
-  color: '#4ADE80',
-};
-
-const rowStyle = {
-  backgroundColor: '#111827',
-  border: '1px solid var(--border-subtle)',
-  borderRadius: 'var(--radius-md)',
-  padding: '0.85rem 1rem',
-};
-
 export const CompaniesSection = () => {
   const mine = useMyCompanies();
   const myCompanies = mine.data || [];
 
-  const [selectedId, setSelectedId] = useState(null);
+  const [pickedId, setSelectedId] = useState(null);
+  // Default to the first company until the user picks one.
+  const selectedId = pickedId || (myCompanies.length > 0 ? getCompanyId(myCompanies[0].company) : null);
   const [newName, setNewName] = useState('');
   const [error, setError] = useState(null);
   const [message, setMessage] = useState(null);
-
-  // Default the selection to the first company once the list loads.
-  useEffect(() => {
-    if (!selectedId && myCompanies.length > 0) {
-      setSelectedId(getCompanyId(myCompanies[0].company));
-    }
-  }, [myCompanies, selectedId]);
 
   const selectedEntry =
     myCompanies.find((entry) => getCompanyId(entry.company) === selectedId) ||
@@ -211,14 +181,14 @@ export const CompaniesSection = () => {
       </p>
 
       {error && (
-        <div style={errorBannerStyle} role="alert">
-          <AlertCircle size={18} style={{ flexShrink: 0 }} />
+        <div className="ui-banner ui-banner--error" role="alert">
+          <AlertCircle className="ui-noshrink" size={18}  />
           <span>{error}</span>
         </div>
       )}
       {message && (
-        <div style={successBannerStyle}>
-          <CheckCircle2 size={18} style={{ flexShrink: 0 }} />
+        <div className="ui-banner ui-banner--success">
+          <CheckCircle2 className="ui-noshrink" size={18}  />
           <span>{message}</span>
         </div>
       )}
@@ -255,7 +225,7 @@ export const CompaniesSection = () => {
 
       {/* My companies */}
       {mine.isLoading ? (
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Loading companies…</p>
+        <p className="cs-muted" >Loading companies…</p>
       ) : mine.isError ? (
         <div>
           <p style={{ color: '#F87171', fontSize: '0.9rem', marginBottom: '0.75rem' }}>
@@ -266,7 +236,7 @@ export const CompaniesSection = () => {
           </button>
         </div>
       ) : myCompanies.length === 0 ? (
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+        <p className="cs-muted" >
           You don&apos;t belong to any company yet. Create one above to get started.
         </p>
       ) : (
@@ -280,17 +250,7 @@ export const CompaniesSection = () => {
                   key={id}
                   type="button"
                   onClick={() => setSelectedId(id)}
-                  style={{
-                    ...rowStyle,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '1rem',
-                    textAlign: 'left',
-                    cursor: 'pointer',
-                    borderColor: isSelected ? 'var(--accent-amber)' : 'var(--border-subtle)',
-                    width: '100%',
-                  }}
+                  className={`ui-row ui-row--split cs-company-btn${isSelected ? ' is-selected' : ''}`}
                 >
                   <b style={{ color: '#FFFFFF', fontSize: '0.95rem' }}>
                     {getCompanyName(entry.company)}
@@ -306,7 +266,7 @@ export const CompaniesSection = () => {
           {company && (
             <div>
               {/* Settings */}
-              <h4 style={{ color: '#FFFFFF', fontSize: '1rem', marginBottom: '0.75rem' }}>
+              <h4 className="cs-heading" >
                 {getCompanyName(company)} settings
               </h4>
               <form onSubmit={handleSaveSettings} style={{ marginBottom: '1.25rem' }}>
@@ -317,7 +277,7 @@ export const CompaniesSection = () => {
                     gap: '0.75rem',
                   }}
                 >
-                  <div className="form-group" style={{ margin: 0 }}>
+                  <div className="form-group ui-flush" >
                     <label className="form-label" htmlFor="company-edit-name">
                       Name
                     </label>
@@ -332,7 +292,7 @@ export const CompaniesSection = () => {
                   </div>
                   {owner && (
                     <>
-                      <div className="form-group" style={{ margin: 0 }}>
+                      <div className="form-group ui-flush" >
                         <label className="form-label" htmlFor="company-spend-limit">
                           Spend limit (USD)
                         </label>
@@ -345,7 +305,7 @@ export const CompaniesSection = () => {
                           onChange={(e) => setSpendLimit(e.target.value)}
                         />
                       </div>
-                      <div className="form-group" style={{ margin: 0 }}>
+                      <div className="form-group ui-flush" >
                         <label className="form-label" htmlFor="company-credit-terms">
                           Credit terms
                         </label>
@@ -379,7 +339,7 @@ export const CompaniesSection = () => {
               </form>
 
               {/* Members */}
-              <h4 style={{ color: '#FFFFFF', fontSize: '1rem', marginBottom: '0.75rem' }}>
+              <h4 className="cs-heading" >
                 Members
               </h4>
               {members.length === 0 ? (
@@ -389,19 +349,12 @@ export const CompaniesSection = () => {
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1rem' }}>
                   {members.map((member) => (
-                    <div
+                    <div className="ui-row ui-row--split ui-row--wrap"
                       key={member.userId}
-                      style={{
-                        ...rowStyle,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: '1rem',
-                        flexWrap: 'wrap',
-                      }}
+
                     >
                       <div>
-                        <b style={{ color: '#FFFFFF', fontSize: '0.9rem' }}>
+                        <b className="cs-strong" >
                           {member.name || member.email || member.userId}
                         </b>
                         {member.email && member.name && (
@@ -411,7 +364,7 @@ export const CompaniesSection = () => {
                         )}
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <label className="form-label" htmlFor={`member-role-${member.userId}`} style={{ margin: 0 }}>
+                        <label className="form-label ui-flush" htmlFor={`member-role-${member.userId}`} >
                           Role
                         </label>
                         <select
@@ -476,7 +429,7 @@ export const CompaniesSection = () => {
                       required
                     />
                   </div>
-                  <div className="form-group" style={{ margin: 0 }}>
+                  <div className="form-group ui-flush" >
                     <label className="form-label" htmlFor="member-invite-role">
                       Member role
                     </label>
@@ -506,7 +459,7 @@ export const CompaniesSection = () => {
               )}
 
               {/* Company orders + approval queue */}
-              <h4 style={{ color: '#FFFFFF', fontSize: '1rem', marginBottom: '0.75rem' }}>
+              <h4 className="cs-heading" >
                 Company orders
               </h4>
               {approver && pendingOrders.length > 0 && (
@@ -514,7 +467,7 @@ export const CompaniesSection = () => {
                   <p style={{ color: 'var(--accent-amber)', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.5rem' }}>
                     Awaiting your approval
                   </p>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                  <div className="ui-stack" >
                     {pendingOrders.map((order) => (
                       <ApprovalOrderRow
                         key={order._id}
@@ -528,26 +481,19 @@ export const CompaniesSection = () => {
                 </div>
               )}
               {ordersQuery.isLoading ? (
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Loading company orders…</p>
+                <p className="cs-muted" >Loading company orders…</p>
               ) : companyOrders.length === 0 ? (
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+                <p className="cs-muted" >
                   No orders placed for this company yet.
                 </p>
               ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                <div className="ui-stack" >
                   {companyOrders.map((order) => (
-                    <div
+                    <div className="ui-row ui-row--split ui-row--wrap"
                       key={order._id}
-                      style={{
-                        ...rowStyle,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: '1rem',
-                        flexWrap: 'wrap',
-                      }}
+
                     >
-                      <b style={{ color: '#FFFFFF', fontSize: '0.9rem' }}>
+                      <b className="cs-strong" >
                         {order.orderNumber || order._id}
                       </b>
                       <span style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
