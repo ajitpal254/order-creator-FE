@@ -5,15 +5,12 @@ import {
   Wrench, 
   ShoppingCart, 
   Layers, 
-  ShieldCheck, 
-  Globe2, 
   FileCheck2, 
   Zap, 
   Sparkles, 
   ArrowRight, 
   Settings2,
-  Box,
-  Truck
+  Box
 } from 'lucide-react';
 
 export const Home = () => {

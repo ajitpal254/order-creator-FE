@@ -9,14 +9,8 @@ import { useTranslation } from 'react-i18next';
 import { formatNumber } from '../../i18n/format.js';
 import { 
   Search, 
-  Filter, 
   Layers, 
   ShoppingCart, 
-  Check, 
-  Info, 
-  Sparkles,
-  ArrowRight,
-  Shield,
   Box
 } from 'lucide-react';
 

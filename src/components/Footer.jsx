@@ -1,5 +1,5 @@
 import React from 'react';
-import { Wrench, Shield, Globe, Award, Mail, Phone, MapPin } from 'lucide-react';
+import { Shield, Globe, Award, Mail, Phone, MapPin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 export const Footer = () => {

@@ -22,10 +22,6 @@ import {
   ChevronUp,
   ShoppingCart,
   Clock,
-  Boxes,
-  Weight,
-  ArrowRight,
-  Truck,
   RotateCcw,
   AlertCircle,
   CheckCircle2
