@@ -9,14 +9,8 @@ import { useTranslation } from 'react-i18next';
 import { formatNumber } from '../../i18n/format.js';
 import { 
   Search, 
-  Filter, 
   Layers, 
   ShoppingCart, 
-  Check, 
-  Info, 
-  Sparkles,
-  ArrowRight,
-  Shield,
   Box
 } from 'lucide-react';
 
@@ -140,7 +134,7 @@ export const CatalogPage = () => {
         ) : isError ? (
           <div className="glass-card" style={{ textAlign: 'center', padding: '3.5rem 1rem' }}>
             <Box size={48} color="var(--text-muted)" style={{ margin: '0 auto 1rem' }} />
-            <h3 style={{ color: '#FFFFFF', marginBottom: '0.5rem' }}>{t('catalog.loadFailed')}</h3>
+            <h2 style={{ color: '#FFFFFF', marginBottom: '0.5rem' }}>{t('catalog.loadFailed')}</h2>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
               {error?.message || t('catalog.loadFailedDefault')}
             </p>
@@ -151,7 +145,7 @@ export const CatalogPage = () => {
         ) : products.length === 0 ? (
           <div className="glass-card" style={{ textAlign: 'center', padding: '3.5rem 1rem' }}>
             <Box size={48} color="var(--text-muted)" style={{ margin: '0 auto 1rem' }} />
-            <h3 style={{ color: '#FFFFFF', marginBottom: '0.5rem' }}>{t('catalog.noProducts')}</h3>
+            <h2 style={{ color: '#FFFFFF', marginBottom: '0.5rem' }}>{t('catalog.noProducts')}</h2>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
               {t('catalog.noProductsHint')}
             </p>
@@ -222,9 +216,9 @@ export const CatalogPage = () => {
                   <div style={{ fontSize: '0.75rem', color: 'var(--accent-blue)', fontWeight: 600, marginBottom: '0.25rem' }}>
                     {product.category}
                   </div>
-                  <h3 style={{ fontSize: '1.15rem', color: '#FFFFFF', marginBottom: '0.5rem', lineHeight: 1.3 }}>
+                  <h2 style={{ fontSize: '1.15rem', color: '#FFFFFF', marginBottom: '0.5rem', lineHeight: 1.3 }}>
                     {product.name}
-                  </h3>
+                  </h2>
                   <p
                     style={{
                       fontSize: '0.85rem',

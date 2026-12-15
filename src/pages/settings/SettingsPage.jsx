@@ -8,6 +8,8 @@ import { AddressesSection } from './AddressesSection';
 import { CompaniesSection } from './CompaniesSection';
 import { DeveloperSection } from './DeveloperSection';
 import { useTranslation } from 'react-i18next';
+import '../../components/ui/ui.css';
+import './settings-page.css';
 
 // Staff roles that may manage two-factor authentication (v0.4).
 // Buyers ('buyer' / 'user') never see the 2FA section.
@@ -19,38 +21,6 @@ export const STAFF_ROLES = [
   'shipping_officer',
   'super_admin',
 ];
-
-const errorBannerStyle = {
-  backgroundColor: 'rgba(239, 68, 68, 0.15)',
-  border: '1px solid rgba(239, 68, 68, 0.35)',
-  color: '#F87171',
-  padding: '0.85rem',
-  borderRadius: 'var(--radius-md)',
-  marginBottom: '1rem',
-  display: 'flex',
-  alignItems: 'center',
-  gap: '0.6rem',
-  fontSize: '0.85rem',
-};
-
-const successBannerStyle = {
-  ...errorBannerStyle,
-  backgroundColor: 'rgba(34, 197, 94, 0.15)',
-  border: '1px solid rgba(34, 197, 94, 0.35)',
-  color: '#4ADE80',
-};
-
-const selectableTextStyle = {
-  userSelect: 'all',
-  wordBreak: 'break-all',
-  backgroundColor: 'var(--bg-surface, #0F172A)',
-  border: '1px solid var(--border-subtle)',
-  borderRadius: 'var(--radius-md)',
-  padding: '0.75rem',
-  fontFamily: 'monospace',
-  fontSize: '0.85rem',
-  color: '#FFFFFF',
-};
 
 export const SettingsPage = () => {
   const { t } = useTranslation();
@@ -257,35 +227,30 @@ export const SettingsPage = () => {
           </h3>
 
           {twoFactorError && (
-            <div style={errorBannerStyle}>
-              <AlertCircle size={18} style={{ flexShrink: 0 }} />
+            <div className="ui-banner ui-banner--error">
+              <AlertCircle className="ui-noshrink" size={18}  />
               <span>{twoFactorError}</span>
             </div>
           )}
           {twoFactorMessage && (
-            <div style={successBannerStyle}>
-              <CheckCircle2 size={18} style={{ flexShrink: 0 }} />
+            <div className="ui-banner ui-banner--success">
+              <CheckCircle2 className="ui-noshrink" size={18}  />
               <span>{twoFactorMessage}</span>
             </div>
           )}
 
           {step === 'backup' ? (
             <div>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '0.75rem' }}>
+              <p className="st-lead" >
                 Two-factor authentication is enabled. Save these backup codes
                 somewhere safe — each one can be used once to sign in if you
                 lose access to your authenticator app. They are shown only once.
               </p>
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))',
-                  gap: '0.5rem',
-                  marginBottom: '1rem',
-                }}
+              <div className="st-code-grid"
+
               >
                 {backupCodes.map((code) => (
-                  <div key={code} style={{ ...selectableTextStyle, textAlign: 'center' }}>
+                  <div className="ui-secret ui-secret--center" key={code} >
                     {code}
                   </div>
                 ))}
@@ -299,16 +264,8 @@ export const SettingsPage = () => {
                 <Copy size={16} />
                 {copied ? 'Copied!' : 'Copy backup codes'}
               </button>
-              <label
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.6rem',
-                  color: 'var(--text-secondary)',
-                  fontSize: '0.9rem',
-                  marginBottom: '1rem',
-                  cursor: 'pointer',
-                }}
+              <label className="st-check st-check--mb"
+
               >
                 <input
                   type="checkbox"
@@ -328,15 +285,8 @@ export const SettingsPage = () => {
             </div>
           ) : twoFactorEnabled ? (
             <div>
-              <p
-                style={{
-                  color: '#4ADE80',
-                  fontSize: '0.9rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  marginBottom: '1rem',
-                }}
+              <p className="st-ok"
+
               >
                 <ShieldCheck size={18} />
                 Two-factor authentication is enabled for your account.
@@ -369,17 +319,17 @@ export const SettingsPage = () => {
             </div>
           ) : step === 'setup' && setupData ? (
             <div>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '0.75rem' }}>
+              <p className="st-lead" >
                 Add this account to your authenticator app using the secret or
                 the setup URI below, then enter the 6-digit code it shows to confirm.
               </p>
               <div className="form-group">
                 <label className="form-label">Secret key</label>
-                <div style={selectableTextStyle}>{setupData.secret}</div>
+                <div className="ui-secret">{setupData.secret}</div>
               </div>
               <div className="form-group">
                 <label className="form-label">Setup URI (otpauth)</label>
-                <div style={selectableTextStyle}>{setupData.otpauthUri}</div>
+                <div className="ui-secret">{setupData.otpauthUri}</div>
               </div>
               <form onSubmit={handleEnable}>
                 <div className="form-group">
@@ -458,42 +408,28 @@ export const SettingsPage = () => {
       </QueryClientProvider>
 
       <div className="glass-card">
-        <h3
-          style={{
-            color: '#FFFFFF',
-            fontSize: '1.1rem',
-            marginBottom: '0.5rem',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-          }}
+        <h3 className="st-heading"
+
         >
           <Bell size={18} />
           {t('settings.notificationsTitle')}
         </h3>
 
         {notificationsError && (
-          <div style={errorBannerStyle}>
-            <AlertCircle size={18} style={{ flexShrink: 0 }} />
+          <div className="ui-banner ui-banner--error">
+            <AlertCircle className="ui-noshrink" size={18}  />
             <span>{notificationsError}</span>
           </div>
         )}
         {notificationsMessage && (
-          <div style={successBannerStyle}>
-            <CheckCircle2 size={18} style={{ flexShrink: 0 }} />
+          <div className="ui-banner ui-banner--success">
+            <CheckCircle2 className="ui-noshrink" size={18}  />
             <span>{notificationsMessage}</span>
           </div>
         )}
 
-        <label
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.6rem',
-            color: 'var(--text-secondary)',
-            fontSize: '0.9rem',
-            cursor: 'pointer',
-          }}
+        <label className="st-check"
+
         >
           <input
             type="checkbox"
@@ -503,20 +439,12 @@ export const SettingsPage = () => {
           />
           Email notifications
         </label>
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '0.5rem' }}>
+        <p className="st-hint" >
           Receive order updates and account notices by email.
         </p>
 
-        <label
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.6rem',
-            color: 'var(--text-secondary)',
-            fontSize: '0.9rem',
-            cursor: 'pointer',
-            marginTop: '1rem',
-          }}
+        <label className="st-check st-check--mt"
+
         >
           <input
             type="checkbox"
@@ -526,7 +454,7 @@ export const SettingsPage = () => {
           />
           WhatsApp notifications
         </label>
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '0.5rem' }}>
+        <p className="st-hint" >
           Order updates on WhatsApp — only if you&apos;ve opted in.
         </p>
 
@@ -544,7 +472,7 @@ export const SettingsPage = () => {
               onChange={(e) => setPhone(e.target.value)}
               autoComplete="tel"
             />
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '0.5rem' }}>
+            <p className="st-hint" >
               Include your country code, e.g. +91 98765 43210
             </p>
           </div>

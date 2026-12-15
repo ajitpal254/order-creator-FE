@@ -6,14 +6,10 @@ import { ForgotPasswordModal } from './ForgotPasswordModal';
 import { useTranslation } from 'react-i18next';
 import { 
   Wrench, 
-  Lock, 
-  User as UserIcon, 
   Eye, 
   EyeOff, 
   AlertCircle, 
-  CheckCircle2, 
-  ShieldAlert,
-  ArrowRight
+  ShieldAlert
 } from 'lucide-react';
 
 export const LoginPage = () => {
@@ -175,9 +171,9 @@ export const LoginPage = () => {
             >
               <ShieldAlert size={26} color="#F59E0B" />
             </div>
-            <h2 style={{ fontSize: '1.6rem', color: '#FFFFFF', marginBottom: '0.25rem' }}>
+            <h1 style={{ fontSize: '1.6rem', color: '#FFFFFF', marginBottom: '0.25rem' }}>
               {t('auth.twoFactorTitle')}
-            </h2>
+            </h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
               {t('auth.twoFactorSubtitle')}
             </p>
@@ -307,9 +303,9 @@ export const LoginPage = () => {
           >
             <Wrench size={26} color="#F59E0B" />
           </div>
-          <h2 style={{ fontSize: '1.6rem', color: '#FFFFFF', marginBottom: '0.25rem' }}>
+          <h1 style={{ fontSize: '1.6rem', color: '#FFFFFF', marginBottom: '0.25rem' }}>
             {t('auth.loginTitle')}
-          </h2>
+          </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
             {t('auth.loginSubtitle')}
           </p>

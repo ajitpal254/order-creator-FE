@@ -1,0 +1,34 @@
+/* Header: desktop keeps the original three-part flex row (the menu wrapper is
+   transparent); at <=768px the links and account controls collapse into a
+   dropdown panel opened by the toggle button. */
+.nav-toggle { display: none; padding: 0.4rem 0.6rem; }
+.nav-menu { display: contents; }
+.nav-links { display: flex; align-items: center; gap: var(--space-sm); }
+.nav-tagline { display: block; }
+.nav-account { display: flex; align-items: center; gap: 0.75rem; }
+
+@media (max-width: 768px) {
+  .nav-toggle { display: inline-flex; }
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+  }
+  .nav-menu.is-open { display: flex; }
+  .nav-links { flex-direction: column; align-items: stretch; }
+  .nav-tagline { display: block; }
+.nav-account { flex-wrap: wrap; justify-content: space-between; }
+}
+@media (max-width: 480px) {
+  .nav-tagline { display: none; }
+}

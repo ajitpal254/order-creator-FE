@@ -1,5 +1,5 @@
 import React from 'react';
-import { Wrench, Shield, Globe, Award, Mail, Phone, MapPin } from 'lucide-react';
+import { Shield, Globe, Award, Mail, Phone, MapPin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 export const Footer = () => {
@@ -52,9 +52,9 @@ export const Footer = () => {
 
           {/* Col 2 */}
           <div>
-            <h4 style={{ fontSize: '0.95rem', color: '#FFFFFF', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <h2 style={{ fontSize: '0.95rem', color: '#FFFFFF', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               {t('footer.divisionsTitle')}
-            </h4>
+            </h2>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.85rem' }}>
               <li>• {t('footer.divisionGreaseGuns')}</li>
               <li>• {t('footer.divisionSpanners')}</li>
@@ -66,9 +66,9 @@ export const Footer = () => {
 
           {/* Col 3 */}
           <div>
-            <h4 style={{ fontSize: '0.95rem', color: '#FFFFFF', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <h2 style={{ fontSize: '0.95rem', color: '#FFFFFF', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               {t('footer.qualityTitle')}
-            </h4>
+            </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.85rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Award size={18} color="#F59E0B" />
@@ -87,9 +87,9 @@ export const Footer = () => {
 
           {/* Col 4 */}
           <div>
-            <h4 style={{ fontSize: '0.95rem', color: '#FFFFFF', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <h2 style={{ fontSize: '0.95rem', color: '#FFFFFF', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               {t('footer.exportDeskTitle')}
-            </h4>
+            </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '0.85rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Mail size={16} color="var(--accent-amber)" />
