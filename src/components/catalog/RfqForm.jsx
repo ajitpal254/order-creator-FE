@@ -8,9 +8,11 @@ import { rfqApi } from '../../api/rfq';
 // rows (product name + quantity). The `website` field is a honeypot:
 // visually hidden, left empty by humans, submitted in the payload so
 // the backend can drop bot submissions that fill it.
-const emptyItem = () => ({ productName: '', quantity: '' });
+const emptyItem = () => ({ productName: '', quantity: '', sku: '' });
 
-export const RfqForm = () => {
+// `initialItem` ({ productName, sku }) pre-fills the first row (catalog
+// "Request a quote" button); the parent remounts the form via `key` to change it.
+export const RfqForm = ({ initialItem = null }) => {
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -19,7 +21,7 @@ export const RfqForm = () => {
     message: '',
     website: '',
   });
-  const [items, setItems] = useState([emptyItem()]);
+  const [items, setItems] = useState([initialItem ? { ...emptyItem(), ...initialItem } : emptyItem()]);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
   const [sent, setSent] = useState(false);
@@ -47,6 +49,7 @@ export const RfqForm = () => {
         .map((item) => ({
           productName: item.productName.trim(),
           quantity: item.quantity === '' ? '' : Number(item.quantity),
+          ...(item.sku ? { sku: item.sku } : {}),
         })),
       website: form.website,
     };

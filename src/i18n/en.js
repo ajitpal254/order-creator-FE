@@ -169,6 +169,9 @@ export const en = {
     inStock: 'In stock: {{count}} pcs',
     outOfStock: 'Out of stock',
     configureAndOrder: 'Configure & Order',
+    requestQuote: 'Request a quote',
+    priceOnRequest: 'Price on request',
+    allSubCategories: 'All types',
   },
   orderCreator: {
     loading: 'Loading Order Creator Engine...',

@@ -7,7 +7,7 @@ export const productKeys = {
   list: (params = {}) => [
     'products',
     'list',
-    { category: params.category || '', search: params.search || '' },
+    { category: params.category || '', subCategory: params.subCategory || '', search: params.search || '' },
   ],
 };
 
@@ -27,6 +27,17 @@ export function useProducts(params = {}) {
       return res?.success ? res.data : [];
     },
     placeholderData: keepPreviousData,
+  });
+}
+
+// Category > sub-category tree built by the API from active products.
+export function useCategoryTree() {
+  return useQuery({
+    queryKey: ['products', 'categories'],
+    queryFn: async () => {
+      const res = await productApi.getCategoryTree();
+      return res?.success ? res.data : [];
+    },
   });
 }
 

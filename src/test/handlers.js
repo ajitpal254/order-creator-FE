@@ -22,6 +22,13 @@ export const handlers = [
     HttpResponse.json({ success: true, data: products })
   ),
 
+  http.get(`${API_BASE}/products/categories`, () =>
+    HttpResponse.json({
+      success: true,
+      data: [...new Set(products.map((p) => p.category))].map((name) => ({ name, count: 1, subCategories: [] })),
+    })
+  ),
+
   http.get(`${API_BASE}/attributes`, () =>
     HttpResponse.json({ success: true, data: attributes })
   ),

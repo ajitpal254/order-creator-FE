@@ -159,6 +159,9 @@ export const hi = {
     inStock: 'स्टॉक में: {{count}} पीस',
     outOfStock: 'स्टॉक समाप्त',
     configureAndOrder: 'कॉन्फ़िगर करें और ऑर्डर करें',
+    requestQuote: 'कोटेशन का अनुरोध करें',
+    priceOnRequest: 'मूल्य अनुरोध पर',
+    allSubCategories: 'सभी प्रकार',
   },
   orderCreator: {
     loading: 'ऑर्डर क्रिएटर इंजन लोड हो रहा है...',

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useProducts, useCategories } from '../../hooks/useProducts';
+import { useProducts, useCategoryTree } from '../../hooks/useProducts';
 import { useOrder } from '../../context/OrderContext';
 import { ListSkeleton } from '../../components/ListSkeleton';
 import { RfqForm } from '../../components/catalog/RfqForm';
@@ -17,6 +17,8 @@ import {
 export const CatalogPage = () => {
   const { t } = useTranslation();
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedSubCategory, setSelectedSubCategory] = useState('');
+  const [rfqPrefill, setRfqPrefill] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedProductForModal, setSelectedProductForModal] = useState(null);
 
@@ -32,9 +34,15 @@ export const CatalogPage = () => {
     refetch,
   } = useProducts({
     category: selectedCategory !== 'All' ? selectedCategory : '',
+    subCategory: selectedSubCategory,
     search: searchTerm,
   });
-  const { data: categories = [] } = useCategories();
+  const { data: categories = [] } = useCategoryTree();
+  const subCategories = categories.find((c) => c.name === selectedCategory)?.subCategories ?? [];
+  const pickCategory = (name) => {
+    setSelectedCategory(name);
+    setSelectedSubCategory('');
+  };
 
   // Per-catalog meta/OG tags (v0.9 F3): once products load, the head
   // tags name the products actually on the page so shared catalog
@@ -56,6 +64,12 @@ export const CatalogPage = () => {
     image: products[0]?.images?.[0] || undefined,
     type: 'website',
   });
+
+  // Unpriced products: prefill the RFQ form below and scroll to it.
+  const handleRequestQuote = (product) => {
+    setRfqPrefill({ productName: product.name, sku: product.sku });
+    requestAnimationFrame(() => document.getElementById('rfq')?.scrollIntoView?.({ behavior: 'smooth' }));
+  };
 
   const handleConfigureInOrderCreator = (product) => {
     navigate('/order-creator', { state: { preSelectedProduct: product } });
@@ -111,15 +125,15 @@ export const CatalogPage = () => {
           {/* Category Pills */}
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
             <button
-              onClick={() => setSelectedCategory('All')}
+              onClick={() => pickCategory('All')}
               className={`btn btn-sm ${selectedCategory === 'All' ? 'btn-primary' : 'btn-secondary'}`}
             >
               {t('catalog.allCategories')}
             </button>
             {categories.map((c) => (
               <button
-                key={c._id}
-                onClick={() => setSelectedCategory(c.name)}
+                key={c.name}
+                onClick={() => pickCategory(c.name)}
                 className={`btn btn-sm ${selectedCategory === c.name ? 'btn-primary' : 'btn-secondary'}`}
               >
                 {c.name}
@@ -127,6 +141,26 @@ export const CatalogPage = () => {
             ))}
           </div>
         </div>
+
+        {subCategories.length > 0 && (
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
+            <button
+              onClick={() => setSelectedSubCategory('')}
+              className={`btn btn-sm ${selectedSubCategory === '' ? 'btn-primary' : 'btn-secondary'}`}
+            >
+              {t('catalog.allSubCategories')}
+            </button>
+            {subCategories.map((s) => (
+              <button
+                key={s.name}
+                onClick={() => setSelectedSubCategory(s.name)}
+                className={`btn btn-sm ${selectedSubCategory === s.name ? 'btn-primary' : 'btn-secondary'}`}
+              >
+                {s.name}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Product Grid */}
         {loading ? (
@@ -253,7 +287,13 @@ export const CatalogPage = () => {
                       <div>
                         <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{t('catalog.baseFobPrice')}</span>
                         <div style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--accent-amber)' }}>
-                          ${(product.basePrice || 0).toFixed(2)} <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{t('catalog.perPc')}</span>
+                          {product.basePrice > 0 ? (
+                            <>
+                              ${product.basePrice.toFixed(2)} <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{t('catalog.perPc')}</span>
+                            </>
+                          ) : (
+                            <span style={{ fontSize: '1rem' }}>{t('catalog.priceOnRequest')}</span>
+                          )}
                         </div>
                       </div>
                       <div style={{ textAlign: 'right' }}>
@@ -297,12 +337,12 @@ export const CatalogPage = () => {
                     )}
 
                     <button
-                      onClick={() => handleConfigureInOrderCreator(product)}
+                      onClick={() => (product.basePrice > 0 ? handleConfigureInOrderCreator(product) : handleRequestQuote(product))}
                       className="btn btn-primary"
                       style={{ width: '100%' }}
                     >
                       <ShoppingCart size={16} />
-                      <span>{t('catalog.configureAndOrder')}</span>
+                      <span>{product.basePrice > 0 ? t('catalog.configureAndOrder') : t('catalog.requestQuote')}</span>
                     </button>
                   </div>
                 </div>
@@ -312,7 +352,9 @@ export const CatalogPage = () => {
         )}
 
         {/* Public RFQ form (v0.9 F3): no account required. */}
-        <RfqForm />
+        <div id="rfq">
+          <RfqForm key={rfqPrefill?.sku ?? 'blank'} initialItem={rfqPrefill} />
+        </div>
       </div>
     </div>
   );
