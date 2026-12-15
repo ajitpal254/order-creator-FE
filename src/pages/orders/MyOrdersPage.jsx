@@ -15,6 +15,7 @@ import { ListSkeleton } from '../../components/ListSkeleton';
 import { FxRateLine } from '../../components/order/FxRateLine';
 import { useTranslation } from 'react-i18next';
 import { formatDate } from '../../i18n/format.js';
+import './my-orders.css';
 import {
   Package,
   FileDown,
@@ -26,16 +27,6 @@ import {
   AlertCircle,
   CheckCircle2
 } from 'lucide-react';
-
-const bannerBaseStyle = {
-  padding: '1rem',
-  borderRadius: 'var(--radius-md)',
-  marginBottom: '1.5rem',
-  display: 'flex',
-  alignItems: 'center',
-  gap: '0.75rem',
-  fontSize: '0.9rem',
-};
 
 export const MyOrdersPage = () => {
   const { t } = useTranslation();
@@ -135,21 +126,12 @@ export const MyOrdersPage = () => {
   };
 
   return (
-    <div style={{ padding: '2.5rem 0' }}>
+    <div className="mo-page">
       <div className="container">
         {/* Header */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            marginBottom: '2rem',
-            flexWrap: 'wrap',
-            gap: '1rem',
-          }}
-        >
+        <div className="mo-header">
           <div>
-            <div className="badge badge-amber" style={{ marginBottom: '0.5rem' }}>
+            <div className="badge badge-amber mo-header__badge">
               <Package size={14} />
               <span>{t('myOrders.badge')}</span>
             </div>
@@ -168,27 +150,17 @@ export const MyOrdersPage = () => {
         {reorderError && (
           <div
             role="alert"
-            style={{
-              ...bannerBaseStyle,
-              backgroundColor: 'rgba(239, 68, 68, 0.15)',
-              border: '1px solid rgba(239, 68, 68, 0.35)',
-              color: '#F87171',
-            }}
+            className="mo-banner mo-banner--error"
           >
-            <AlertCircle size={20} style={{ flexShrink: 0 }} />
+            <AlertCircle size={20} className="mo-banner__icon" />
             <span>{reorderError}</span>
           </div>
         )}
         {reorderMessage && (
           <div
-            style={{
-              ...bannerBaseStyle,
-              backgroundColor: 'rgba(34, 197, 94, 0.15)',
-              border: '1px solid rgba(34, 197, 94, 0.35)',
-              color: '#4ADE80',
-            }}
+            className="mo-banner mo-banner--success"
           >
-            <CheckCircle2 size={20} style={{ flexShrink: 0 }} />
+            <CheckCircle2 size={20} className="mo-banner__icon" />
             <span>{reorderMessage}</span>
           </div>
         )}
@@ -196,10 +168,10 @@ export const MyOrdersPage = () => {
         {loading ? (
           <ListSkeleton rows={3} />
         ) : isError ? (
-          <div className="glass-card" style={{ textAlign: 'center', padding: '4rem 1rem' }}>
-            <Package size={54} color="var(--text-muted)" style={{ margin: '0 auto 1rem', opacity: 0.5 }} />
-            <h3 style={{ color: '#FFFFFF', marginBottom: '0.5rem' }}>{t('myOrders.loadFailed')}</h3>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
+          <div className="glass-card mo-empty">
+            <Package size={54} className="mo-empty__icon" />
+            <h3 className="mo-empty__title">{t('myOrders.loadFailed')}</h3>
+            <p className="mo-empty__text">
               {error?.message || t('myOrders.loadFailedDefault')}
             </p>
             <button type="button" onClick={() => refetch()} className="btn btn-primary">
@@ -207,10 +179,10 @@ export const MyOrdersPage = () => {
             </button>
           </div>
         ) : orders.length === 0 ? (
-          <div className="glass-card" style={{ textAlign: 'center', padding: '4rem 1rem' }}>
-            <Package size={54} color="var(--text-muted)" style={{ margin: '0 auto 1rem', opacity: 0.5 }} />
-            <h3 style={{ color: '#FFFFFF', marginBottom: '0.5rem' }}>{t('myOrders.noOrders')}</h3>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
+          <div className="glass-card mo-empty">
+            <Package size={54} className="mo-empty__icon" />
+            <h3 className="mo-empty__title">{t('myOrders.noOrders')}</h3>
+            <p className="mo-empty__text">
               {t('myOrders.noOrdersHint')}
             </p>
             <Link to="/order-creator" className="btn btn-primary">
@@ -218,7 +190,7 @@ export const MyOrdersPage = () => {
             </Link>
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+          <div className="mo-list">
             {orders.map((order) => {
               const isExpanded = expandedOrderId === order._id;
               const isHighlighted = Boolean(highlightId) && order._id === highlightId;
@@ -228,10 +200,6 @@ export const MyOrdersPage = () => {
                   key={order._id}
                   data-highlighted={isHighlighted ? 'true' : undefined}
                   className={isHighlighted ? 'glass-card highlight' : 'glass-card'}
-                  style={{
-                    padding: '1.5rem',
-                    transition: 'border-color 0.2s ease',
-                  }}
                 >
                   {/* Order Summary Header */}
                   <div
