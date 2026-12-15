@@ -1,0 +1,6 @@
+﻿/* Settings > Companies */
+.cs-muted { color: var(--text-muted); font-size: 0.9rem; }
+.cs-heading { color: var(--text-primary); font-size: 1rem; margin-bottom: 0.75rem; }
+.cs-strong { color: var(--text-primary); font-size: 0.9rem; }
+.cs-company-btn { text-align: left; cursor: pointer; width: 100%; border-color: var(--border-subtle); }
+.cs-company-btn.is-selected { border-color: var(--accent-amber); }

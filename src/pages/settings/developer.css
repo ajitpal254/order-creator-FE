@@ -1,0 +1,22 @@
+/* Settings > Developer (API keys + webhooks) */
+
+.dv-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.dv-check-row { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.dv-fieldset { border: none; padding: 0; margin: 0 0 var(--space-md); }
+
+.dv-inline { display: inline-flex; align-items: center; gap: var(--space-sm); }
+.dv-inline--tight { gap: 0.4rem; }
+.dv-mb-sm { margin-bottom: var(--space-sm); }
+.dv-text-secondary { color: var(--text-secondary); }
+.dv-strong { color: var(--text-primary); }
+.dv-error-text { color: #F87171; font-size: 0.9rem; margin-bottom: 0.75rem; }
+.dv-muted-lg { color: var(--text-muted); font-size: 0.9rem; margin-bottom: var(--space-lg); }
+.dv-muted-sm { color: var(--text-muted); font-size: var(--text-sm); }
+.dv-note { margin-bottom: var(--space-lg); font-size: var(--text-sm); color: var(--text-secondary); }

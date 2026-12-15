@@ -15,6 +15,7 @@ import { ListSkeleton } from '../../components/ListSkeleton';
 import { FxRateLine } from '../../components/order/FxRateLine';
 import { useTranslation } from 'react-i18next';
 import { formatDate } from '../../i18n/format.js';
+import './my-orders.css';
 import {
   Package,
   FileDown,
@@ -26,16 +27,6 @@ import {
   AlertCircle,
   CheckCircle2
 } from 'lucide-react';
-
-const bannerBaseStyle = {
-  padding: '1rem',
-  borderRadius: 'var(--radius-md)',
-  marginBottom: '1.5rem',
-  display: 'flex',
-  alignItems: 'center',
-  gap: '0.75rem',
-  fontSize: '0.9rem',
-};
 
 export const MyOrdersPage = () => {
   const { t } = useTranslation();
@@ -135,21 +126,12 @@ export const MyOrdersPage = () => {
   };
 
   return (
-    <div style={{ padding: '2.5rem 0' }}>
+    <div className="mo-page">
       <div className="container">
         {/* Header */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            marginBottom: '2rem',
-            flexWrap: 'wrap',
-            gap: '1rem',
-          }}
-        >
+        <div className="mo-header">
           <div>
-            <div className="badge badge-amber" style={{ marginBottom: '0.5rem' }}>
+            <div className="badge badge-amber mo-header__badge">
               <Package size={14} />
               <span>{t('myOrders.badge')}</span>
             </div>
@@ -168,27 +150,17 @@ export const MyOrdersPage = () => {
         {reorderError && (
           <div
             role="alert"
-            style={{
-              ...bannerBaseStyle,
-              backgroundColor: 'rgba(239, 68, 68, 0.15)',
-              border: '1px solid rgba(239, 68, 68, 0.35)',
-              color: '#F87171',
-            }}
+            className="mo-banner mo-banner--error"
           >
-            <AlertCircle size={20} style={{ flexShrink: 0 }} />
+            <AlertCircle size={20} className="mo-banner__icon" />
             <span>{reorderError}</span>
           </div>
         )}
         {reorderMessage && (
           <div
-            style={{
-              ...bannerBaseStyle,
-              backgroundColor: 'rgba(34, 197, 94, 0.15)',
-              border: '1px solid rgba(34, 197, 94, 0.35)',
-              color: '#4ADE80',
-            }}
+            className="mo-banner mo-banner--success"
           >
-            <CheckCircle2 size={20} style={{ flexShrink: 0 }} />
+            <CheckCircle2 size={20} className="mo-banner__icon" />
             <span>{reorderMessage}</span>
           </div>
         )}
@@ -196,10 +168,10 @@ export const MyOrdersPage = () => {
         {loading ? (
           <ListSkeleton rows={3} />
         ) : isError ? (
-          <div className="glass-card" style={{ textAlign: 'center', padding: '4rem 1rem' }}>
-            <Package size={54} color="var(--text-muted)" style={{ margin: '0 auto 1rem', opacity: 0.5 }} />
-            <h3 style={{ color: '#FFFFFF', marginBottom: '0.5rem' }}>{t('myOrders.loadFailed')}</h3>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
+          <div className="glass-card mo-empty">
+            <Package size={54} className="mo-empty__icon" />
+            <h3 className="mo-empty__title">{t('myOrders.loadFailed')}</h3>
+            <p className="mo-empty__text">
               {error?.message || t('myOrders.loadFailedDefault')}
             </p>
             <button type="button" onClick={() => refetch()} className="btn btn-primary">
@@ -207,10 +179,10 @@ export const MyOrdersPage = () => {
             </button>
           </div>
         ) : orders.length === 0 ? (
-          <div className="glass-card" style={{ textAlign: 'center', padding: '4rem 1rem' }}>
-            <Package size={54} color="var(--text-muted)" style={{ margin: '0 auto 1rem', opacity: 0.5 }} />
-            <h3 style={{ color: '#FFFFFF', marginBottom: '0.5rem' }}>{t('myOrders.noOrders')}</h3>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
+          <div className="glass-card mo-empty">
+            <Package size={54} className="mo-empty__icon" />
+            <h3 className="mo-empty__title">{t('myOrders.noOrders')}</h3>
+            <p className="mo-empty__text">
               {t('myOrders.noOrdersHint')}
             </p>
             <Link to="/order-creator" className="btn btn-primary">
@@ -218,7 +190,7 @@ export const MyOrdersPage = () => {
             </Link>
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+          <div className="mo-list">
             {orders.map((order) => {
               const isExpanded = expandedOrderId === order._id;
               const isHighlighted = Boolean(highlightId) && order._id === highlightId;
@@ -228,41 +200,17 @@ export const MyOrdersPage = () => {
                   key={order._id}
                   data-highlighted={isHighlighted ? 'true' : undefined}
                   className={isHighlighted ? 'glass-card highlight' : 'glass-card'}
-                  style={{
-                    padding: '1.5rem',
-                    transition: 'border-color 0.2s ease',
-                  }}
                 >
                   {/* Order Summary Header */}
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      flexWrap: 'wrap',
-                      gap: '1rem',
-                      cursor: 'pointer',
-                    }}
-                    onClick={() => toggleExpand(order._id)}
+                  <div className="mo-summary" onClick={() => toggleExpand(order._id)}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                      <div
-                        style={{
-                          width: '44px',
-                          height: '44px',
-                          backgroundColor: '#111827',
-                          border: '1px solid var(--border-medium)',
-                          borderRadius: 'var(--radius-md)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                        }}
-                      >
+                    <div className="mo-summary__left">
+                      <div className="mo-icon-box">
                         <Package size={20} color="var(--accent-amber)" />
                       </div>
                       <div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                          <span style={{ fontSize: '1.15rem', fontWeight: 800, color: '#FFFFFF' }}>
+                        <div className="mo-title-row">
+                          <span className="mo-order-number">
                             {order.orderNumber}
                           </span>
                           <StatusBadge status={order.status} />
@@ -271,30 +219,30 @@ export const MyOrdersPage = () => {
                             <span className="badge badge-amber">{t('myOrders.newDraft')}</span>
                           )}
                         </div>
-                        <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                        <span className="mo-meta">
                           {t('myOrders.placedOn', { date: formatDate(order.createdAt) })}
                         </span>
                         {order.estimatedShipDate && (
-                          <span style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                          <span className="mo-meta mo-meta--block">
                             {t('myOrders.estimatedShipDate', { date: formatDate(order.estimatedShipDate) })}
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-                      <div style={{ textAlign: 'right' }}>
-                        <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block' }}>Total Quantity:</span>
-                        <b style={{ color: '#FFFFFF', fontSize: '0.95rem' }}>{order.totalQuantity} pcs</b>
+                    <div className="mo-summary__right">
+                      <div className="mo-figure">
+                        <span className="mo-figure__label">Total Quantity:</span>
+                        <b className="mo-figure__qty">{order.totalQuantity} pcs</b>
                       </div>
 
-                      <div style={{ textAlign: 'right' }}>
-                        <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block' }}>Order Value (FOB):</span>
-                        <b style={{ color: 'var(--accent-amber)', fontSize: '1.1rem' }}>${order.totalAmount?.toFixed(2)} USD</b>
+                      <div className="mo-figure">
+                        <span className="mo-figure__label">Order Value (FOB):</span>
+                        <b className="mo-figure__value">${order.totalAmount?.toFixed(2)} USD</b>
                         <FxRateLine order={order} />
                       </div>
 
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <div className="mo-actions">
                         {order.status !== 'Draft' && (
                           <button
                             type="button"
@@ -329,8 +277,7 @@ export const MyOrdersPage = () => {
 
                         <button
                           type="button"
-                          className="btn btn-secondary btn-sm"
-                          style={{ padding: '0.4rem' }}
+                          className="btn btn-secondary btn-sm mo-chevron"
                         >
                           {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                         </button>
@@ -340,13 +287,7 @@ export const MyOrdersPage = () => {
 
                   {/* Expanded Items & Tracking Timeline */}
                   {isExpanded && (
-                    <div
-                      style={{
-                        marginTop: '1.5rem',
-                        paddingTop: '1.5rem',
-                        borderTop: '1px solid var(--border-subtle)',
-                      }}
-                    >
+                    <div className="mo-expanded">
                       {/* FE-10 mobile pane switcher — CSS only shows this
                           at <=900px, where the split below collapses to
                           one pane at a time. */}
@@ -380,24 +321,17 @@ export const MyOrdersPage = () => {
                         className={`order-detail-pane order-detail-left ${detailTab === 'details' ? 'is-mobile-active' : ''}`}
                       >
                       {/* Timeline status bar */}
-                      <div
-                        style={{
-                          backgroundColor: '#111827',
-                          borderRadius: 'var(--radius-md)',
-                          padding: '1rem',
-                          marginBottom: '1.25rem',
-                        }}
-                      >
-                        <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--accent-amber)', textTransform: 'uppercase' }}>
+                      <div className="mo-timeline">
+                        <span className="mo-timeline__title">
                           Export Processing Timeline
                         </span>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', marginTop: '0.5rem' }}>
+                        <div className="mo-timeline__list">
                           {(order.timeline || []).map((tl, i) => (
-                            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '0.8rem' }}>
+                            <div key={i} className="mo-timeline__row">
                               <Clock size={14} color="var(--accent-blue)" />
-                              <span style={{ color: '#FFFFFF', fontWeight: 600 }}>{tl.status}</span>
+                              <span className="mo-timeline__status">{tl.status}</span>
                               <span style={{ color: 'var(--text-muted)' }}>— {tl.note}</span>
-                              <span style={{ color: 'var(--text-muted)', marginLeft: 'auto' }}>
+                              <span className="mo-timeline__date">
                                 {new Date(tl.updatedAt).toLocaleString()}
                               </span>
                             </div>
@@ -416,9 +350,9 @@ export const MyOrdersPage = () => {
                               <th>Finish & Color</th>
                               <th>Brand / Marking</th>
                               <th>Packaging</th>
-                              <th style={{ textAlign: 'right' }}>Qty</th>
-                              <th style={{ textAlign: 'right' }}>Price</th>
-                              <th style={{ textAlign: 'right' }}>Total</th>
+                              <th className="mo-num">Qty</th>
+                              <th className="mo-num">Price</th>
+                              <th className="mo-num">Total</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -426,8 +360,8 @@ export const MyOrdersPage = () => {
                               <tr key={idx}>
                                 <td>{idx + 1}</td>
                                 <td>
-                                  <b style={{ color: '#FFFFFF' }}>{item.productName}</b>
-                                  <div style={{ fontSize: '0.75rem', color: 'var(--accent-amber-light)' }}>
+                                  <b className="mo-item-name">{item.productName}</b>
+                                  <div className="mo-item-sku">
                                     {item.sku}
                                   </div>
                                 </td>
@@ -436,15 +370,15 @@ export const MyOrdersPage = () => {
                                 <td>
                                   {item.brand}
                                   {item.customMarking && (
-                                    <div style={{ fontSize: '0.7rem', color: 'var(--accent-blue)' }}>
+                                    <div className="mo-item-marking">
                                       {item.customMarking}
                                     </div>
                                   )}
                                 </td>
                                 <td>{item.packaging}</td>
-                                <td style={{ textAlign: 'right' }}>{item.quantity} pcs</td>
-                                <td style={{ textAlign: 'right' }}>${item.unitPrice?.toFixed(2)}</td>
-                                <td style={{ textAlign: 'right', fontWeight: 700, color: 'var(--accent-amber)' }}>
+                                <td className="mo-num">{item.quantity} pcs</td>
+                                <td className="mo-num">${item.unitPrice?.toFixed(2)}</td>
+                                <td className="mo-num mo-num--total">
                                   ${item.totalPrice?.toFixed(2)}
                                 </td>
                               </tr>
@@ -460,7 +394,7 @@ export const MyOrdersPage = () => {
                       {/* Payments (v0.6 F2) + public tracking link for
                           shipped orders (the button renders nothing
                           until the order is Dispatched) */}
-                      <div style={{ marginTop: '1rem' }}>
+                      <div className="mo-section-gap">
                         <ShareTrackingButton order={order} />
                       </div>
                       <PayPanel order={order} />
@@ -470,18 +404,9 @@ export const MyOrdersPage = () => {
 
                       {/* Shipping Marks box */}
                       {order.shippingMarks && (
-                        <div
-                          style={{
-                            marginTop: '1rem',
-                            padding: '0.75rem 1rem',
-                            backgroundColor: '#111827',
-                            border: '1px dashed var(--border-subtle)',
-                            borderRadius: 'var(--radius-sm)',
-                            fontSize: '0.8rem',
-                          }}
-                        >
-                          <span style={{ color: 'var(--text-muted)' }}>Master Carton Marks: </span>
-                          <span style={{ color: '#FFFFFF', fontFamily: 'monospace' }}>{order.shippingMarks}</span>
+                        <div className="mo-marks">
+                          <span className="mo-marks__label">Master Carton Marks: </span>
+                          <span className="mo-marks__value">{order.shippingMarks}</span>
                         </div>
                       )}
                       </div>{/* /order-detail-left */}

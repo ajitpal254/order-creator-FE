@@ -117,9 +117,9 @@ export const SignupPage = () => {
           >
             <Wrench size={26} color="#F59E0B" />
           </div>
-          <h2 style={{ fontSize: '1.6rem', color: '#FFFFFF', marginBottom: '0.25rem' }}>
+          <h1 style={{ fontSize: '1.6rem', color: '#FFFFFF', marginBottom: '0.25rem' }}>
             {t('auth.signupTitle')}
-          </h2>
+          </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
             {t('auth.signupSubtitle')}
           </p>
@@ -212,8 +212,9 @@ export const SignupPage = () => {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
             <div className="form-group">
-              <label className="form-label">{t('auth.country')}</label>
+              <label className="form-label" htmlFor="signup-country">{t('auth.country')}</label>
               <select
+                id="signup-country"
                 name="country"
                 required
                 className="form-control form-select"

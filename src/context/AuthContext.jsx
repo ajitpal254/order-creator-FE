@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { authApi } from '../api/client';
 import { twoFactorApi } from '../api/twoFactor';
-import { auth, googleProvider, signInWithPopup } from '../firebase';
+import { loadFirebase } from '../firebase';
 
 const AuthContext = createContext(null);
 
@@ -80,6 +80,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const googleLogin = async () => {
+    const { auth, googleProvider, signInWithPopup } = await loadFirebase();
     // Firebase must be configured (VITE_FIREBASE_* env vars). Without it
     // there is no trustworthy way to prove the Google identity, so fail
     // with a clear error the login form can show — never fall back to
