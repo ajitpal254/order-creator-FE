@@ -36,12 +36,14 @@ export const useOrderConfigurator = ({ addItem, locationState }) => {
           attributeApi.getAll(),
         ]);
 
-        if (prodRes.success && prodRes.data.length > 0) {
-          setProducts(prodRes.data);
+        // Unpriced (quote-only) products cannot be ordered; they are requested via the catalog RFQ.
+        const orderable = prodRes.success ? prodRes.data.filter((p) => p.basePrice > 0) : [];
+        if (orderable.length > 0) {
+          setProducts(orderable);
 
           // Check if there was a preselected product from catalog navigation
           const preSelected = locationState?.preSelectedProduct;
-          const initialProduct = preSelected || prodRes.data[0];
+          const initialProduct = preSelected || orderable[0];
 
           if (initialProduct) {
             applyProductDefaults(initialProduct, attrRes.data);

@@ -251,6 +251,7 @@ export const productApi = {
     return apiRequest(`/products${query ? `?${query}` : ''}`);
   },
   getProductById: (id) => apiRequest(`/products/${id}`),
+  getCategoryTree: () => apiRequest('/products/categories'),
   createProduct: (data) =>
     apiRequest('/products', {
       method: 'POST',
