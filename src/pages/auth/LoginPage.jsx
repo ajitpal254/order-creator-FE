@@ -6,14 +6,10 @@ import { ForgotPasswordModal } from './ForgotPasswordModal';
 import { useTranslation } from 'react-i18next';
 import { 
   Wrench, 
-  Lock, 
-  User as UserIcon, 
   Eye, 
   EyeOff, 
   AlertCircle, 
-  CheckCircle2, 
-  ShieldAlert,
-  ArrowRight
+  ShieldAlert
 } from 'lucide-react';
 
 export const LoginPage = () => {

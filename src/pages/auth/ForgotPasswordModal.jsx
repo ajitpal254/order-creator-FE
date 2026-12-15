@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Modal } from '../../components/Modal';
 import { authApi } from '../../api/client';
-import { Mail, CheckCircle2, AlertCircle } from 'lucide-react';
+import { CheckCircle2, AlertCircle } from 'lucide-react';
 
 export const ForgotPasswordModal = ({ isOpen, onClose }) => {
   const [email, setEmail] = useState('');

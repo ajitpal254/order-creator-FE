@@ -7,14 +7,11 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 import { formatNumber } from '../i18n/format.js';
 import { useOrder } from '../context/OrderContext';
 import { 
-  Wrench, 
   ShoppingCart, 
-  User as UserIcon, 
   LogOut, 
   ShieldCheck, 
   Package, 
   Layers,
-  FileText,
   LayoutDashboard,
   Settings
 } from 'lucide-react';

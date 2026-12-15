@@ -4,18 +4,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { 
   Wrench, 
-  Building2, 
-  Globe, 
-  Phone, 
-  MapPin, 
-  User, 
-  Mail, 
-  Lock, 
   Eye, 
   EyeOff, 
   AlertCircle, 
-  CheckCircle2,
-  ShieldCheck
+  CheckCircle2
 } from 'lucide-react';
 
 const COUNTRIES = [
