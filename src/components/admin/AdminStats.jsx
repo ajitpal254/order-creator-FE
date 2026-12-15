@@ -36,5 +36,36 @@ export const AdminStats = ({ stats, orders, products }) => (
       ${(stats?.totalRevenue ?? orders.reduce((s, o) => s + (o.totalAmount || 0), 0)).toFixed(2)}
     </div>
   </div>
-</div>
+
+  {stats?.pendingApprovals != null && (
+    <div className="glass-card" style={{ padding: '1.25rem' }}>
+      <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Pending Approvals</span>
+      <div style={{ fontSize: '1.8rem', fontWeight: 900, color: 'var(--accent-amber)', marginTop: '0.25rem' }}>
+        {stats.pendingApprovals}
+      </div>
+    </div>
+  )}
+
+  {stats?.overdueInvoices && (
+    <div className="glass-card" style={{ padding: '1.25rem' }}>
+      <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Overdue Invoices</span>
+      <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#F87171', marginTop: '0.25rem' }}>
+        {stats.overdueInvoices.count}
+      </div>
+      <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+        ${stats.overdueInvoices.total.toFixed(2)} outstanding
+      </div>
+    </div>
+  )}
+
+  {Object.entries(stats?.revenueByCurrency || {}).length > 0 && (
+    <div className="glass-card" style={{ padding: '1.25rem' }}>
+      <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Revenue by Currency</span>
+      {Object.entries(stats.revenueByCurrency).map(([cur, total]) => (
+        <div key={cur} style={{ fontWeight: 700, color: '#10B981', marginTop: '0.25rem' }}>
+          {cur} {total.toFixed(2)}
+        </div>
+      ))}
+    </div>
+  )}</div>
 );
