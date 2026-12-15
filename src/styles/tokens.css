@@ -22,7 +22,7 @@
 
   --text-primary: #F8FAFC;
   --text-secondary: #94A3B8;
-  --text-muted: #64748B;
+  --text-muted: #8393A9; /* >=4.5:1 on --bg-main, --bg-surface and --bg-card */
 
   --border-subtle: #2A364F;
   --border-medium: #3E4E6D;

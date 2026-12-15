@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { NotificationBell } from './notifications/NotificationBell';
@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { formatNumber } from '../i18n/format.js';
 import { useOrder } from '../context/OrderContext';
+import './navbar.css';
 import { 
   ShoppingCart, 
   LogOut, 
@@ -13,7 +14,9 @@ import {
   Package, 
   Layers,
   LayoutDashboard,
-  Settings
+  Settings,
+  Menu,
+  X
 } from 'lucide-react';
 
 export const Navbar = () => {
@@ -22,6 +25,7 @@ export const Navbar = () => {
   const { totals } = useOrder();
   const navigate = useNavigate();
   const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const isActive = (path) => location.pathname === path;
 
@@ -63,14 +67,28 @@ export const Navbar = () => {
               </span>
               <span className="badge badge-amber" style={{ fontSize: '0.65rem' }}>{t('nav.exportBadge')}</span>
             </div>
-            <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block', letterSpacing: '0.02em' }}>
+            <span className="nav-tagline" style={{ fontSize: '0.7rem', color: 'var(--text-muted)', letterSpacing: '0.02em' }}>
               {t('nav.brandTagline')}
             </span>
           </div>
         </Link>
 
+        {/* Mobile menu toggle (hidden on desktop by navbar.css) */}
+        <button
+          type="button"
+          className="nav-toggle btn btn-secondary btn-sm"
+          aria-label={t('nav.menu', 'Menu')}
+          aria-expanded={menuOpen}
+          aria-controls="site-menu"
+          onClick={() => setMenuOpen((o) => !o)}
+        >
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
+
+        {/* On mobile the links and account controls collapse into this panel; any click inside closes it. */}
+        <div id="site-menu" className={`nav-menu${menuOpen ? ' is-open' : ''}`} onClick={() => setMenuOpen(false)}>
         {/* Navigation Links */}
-        <nav style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <nav className="nav-links">
           <Link
             to="/catalog"
             className="btn btn-secondary btn-sm"
@@ -157,7 +175,7 @@ export const Navbar = () => {
         </nav>
 
         {/* User Account Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <div className="nav-account">
           <LanguageSwitcher />
           {isAuthenticated ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -207,6 +225,7 @@ export const Navbar = () => {
             </div>
           )}
         </div>
+        </div>{/* /nav-menu */}
       </div>
     </header>
   );
