@@ -15,10 +15,8 @@ import { server } from './server';
 // Returning null auth/provider mirrors the real "not configured" deployment
 // state that LoginPage already handles.
 vi.mock('../firebase', () => ({
-  auth: null,
-  googleProvider: null,
-  signInWithPopup: vi.fn(),
   isFirebaseConfigured: false,
+  loadFirebase: async () => ({ auth: null, googleProvider: null, signInWithPopup: vi.fn() }),
 }));
 
 beforeAll(() => {
