@@ -26,6 +26,9 @@ const OrderCreatorPage = lazy(() =>
 const MyOrdersPage = lazy(() =>
   import('./pages/orders/MyOrdersPage').then((m) => ({ default: m.MyOrdersPage }))
 );
+const InvoicesPage = lazy(() =>
+  import('./pages/invoices/InvoicesPage').then((m) => ({ default: m.InvoicesPage }))
+);
 const AdminDashboard = lazy(() =>
   import('./pages/admin/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
 );
@@ -125,6 +128,14 @@ function App() {
                     element={
                       <ProtectedRoute>
                         <MyOrdersPage />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/invoices"
+                    element={
+                      <ProtectedRoute>
+                        <InvoicesPage />
                       </ProtectedRoute>
                     }
                   />

@@ -341,6 +341,28 @@ export const adminApi = {
 };
 
 export const invoiceApi = {
+  create: (payload) => apiRequest('/invoices', { method: 'POST', body: JSON.stringify(payload) }),
+  list: () => apiRequest('/invoices'),
+  // Same authenticated-blob download as orders (token never goes in a URL, SEC-03).
+  downloadPdf: async (id, invoiceNumber = 'Invoice') => {
+    const token = localStorage.getItem('hao_token');
+    const response = await fetch(`${API_BASE}/invoices/${id}/pdf`, {
+      credentials: 'include',
+      headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    });
+    if (!response.ok) {
+      const errJson = await response.json().catch(() => null);
+      throw new Error(errJson?.message || 'Failed to download PDF');
+    }
+    const url = window.URL.createObjectURL(await response.blob());
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `Invoice_${invoiceNumber}.pdf`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(url);
+  },
   // GST QR payload + IRN (v0.9 F1). Figures come from the API verbatim.
   getGstQr: (id) => apiRequest(`/invoices/${id}/gst-qr`),
   generateIrn: (id) => apiRequest(`/invoices/${id}/irn`, { method: 'POST' }),
