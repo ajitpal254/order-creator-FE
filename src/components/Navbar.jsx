@@ -15,6 +15,7 @@ import {
   Layers,
   LayoutDashboard,
   Settings,
+  FileText,
   Menu,
   X
 } from 'lucide-react';
@@ -155,6 +156,20 @@ export const Navbar = () => {
             >
               <Package size={16} />
               <span>{t('nav.myOrders')}</span>
+            </Link>
+          )}
+
+          {isAuthenticated && (
+            <Link
+              to="/invoices"
+              className="btn btn-secondary btn-sm"
+              style={{
+                borderColor: isActive('/invoices') ? 'var(--accent-amber)' : 'transparent',
+                color: isActive('/invoices') ? '#FFFFFF' : 'var(--text-secondary)',
+              }}
+            >
+              <FileText size={16} />
+              <span>{t('nav.invoices', 'Invoices')}</span>
             </Link>
           )}
 

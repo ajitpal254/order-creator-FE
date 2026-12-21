@@ -1,0 +1,26 @@
+.iv-page { padding: 2.5rem 0; }
+.iv-title { font-size: 2rem; color: #fff; margin-bottom: 0.4rem; }
+.iv-sub { color: var(--text-secondary); margin-bottom: 1.75rem; }
+.iv-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom: 1rem; }
+.iv-card { padding: 1.25rem; }
+.iv-card h2 { font-size: 1rem; color: #fff; margin-bottom: 0.85rem; }
+.iv-row2 { display: grid; gap: 0.6rem; grid-template-columns: 1fr 1fr; }
+.iv-item { display: grid; gap: 0.5rem; grid-template-columns: minmax(0, 1fr) 90px 90px 110px auto; align-items: center; margin-bottom: 0.5rem; }
+.iv-item-total { text-align: right; color: #fff; font-variant-numeric: tabular-nums; }
+.iv-totals { margin-left: auto; max-width: 280px; margin-top: 1rem; }
+.iv-totals div { display: flex; justify-content: space-between; padding: 0.25rem 0; color: var(--text-secondary); }
+.iv-totals .iv-grand { color: #fff; font-weight: 800; font-size: 1.15rem; border-top: 1px solid var(--border-subtle); margin-top: 0.4rem; padding-top: 0.6rem; }
+.iv-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; margin-top: 1.25rem; }
+.iv-msg { padding: 0.85rem; border-radius: var(--radius-md); margin-bottom: 1rem; font-size: 0.9rem; }
+.iv-msg-ok { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.35); color: #4ade80; }
+.iv-msg-err { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.35); color: #f87171; }
+.iv-list { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.iv-list th, .iv-list td { text-align: left; padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
+.iv-list th { color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; }
+.iv-list td:first-child { color: #fff; font-family: monospace; }
+@media (max-width: 640px) {
+  .iv-item { grid-template-columns: 1fr 1fr; }
+  .iv-item > :first-child { grid-column: 1 / -1; }
+  .iv-list { display: block; overflow-x: auto; }
+}
+.iv-page .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
