@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Download, FileText, Plus, Trash2 } from 'lucide-react';
+import { Copy, Download, FileText, Plus, Trash2 } from 'lucide-react';
 import { invoiceApi } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import { usePageMeta } from '../../lib/pageMeta';
@@ -89,6 +89,26 @@ export const InvoicesPage = () => {
       notes,
       ...(payment.trim() ? { termsAndConditions: payment.trim() } : {}),
     });
+  };
+
+  // Reuse a past invoice: copy parties, items, tax and text into the form.
+  // Number stays blank (auto) and dates reset so it is a fresh invoice.
+  const reuse = (inv) => {
+    const s = inv.senderDetails || {};
+    const c = inv.customerDetails || {};
+    setSender({ companyName: s.companyName || '', gstin: s.gstin || '', address: s.address || '', email: s.email || '', phone: s.phone || s.phoneNumber || '' });
+    setCustomer({ businessName: c.businessName || c.customerName || '', address: c.address || '', country: c.country || '', email: c.email || '', phoneNumber: c.phoneNumber || '' });
+    setMeta({ invoiceNumber: '', invoiceDate: isoDay(), dueDate: isoDay(30), currency: CURRENCIES.includes(inv.currency) ? inv.currency : 'USD', taxRate: String(inv.taxRate ?? 0) });
+    setItems(
+      inv.items?.length
+        ? inv.items.map((it) => ({ description: it.description || it.productName || '', quantity: String(it.quantity ?? ''), unit: it.unit === 'PCS' ? 'PCS' : 'Hrs', unitPrice: String(it.unitPrice ?? '') }))
+        : [emptyItem()]
+    );
+    setNotes(inv.notes || '');
+    setPayment(inv.termsAndConditions || '');
+    setCreated(null);
+    setError(null);
+    window.scrollTo?.({ top: 0, behavior: 'smooth' });
   };
 
   const download = (inv) =>
@@ -217,7 +237,7 @@ export const InvoicesPage = () => {
           ) : (
             <table className="iv-list">
               <thead>
-                <tr><th>Number</th><th>Client</th><th>Date</th><th>Total</th><th>Status</th><th><span className="sr-only">PDF</span></th></tr>
+                <tr><th>Number</th><th>Client</th><th>Date</th><th>Total</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr>
               </thead>
               <tbody>
                 {invoices.map((inv) => (
@@ -228,6 +248,9 @@ export const InvoicesPage = () => {
                     <td>{(SYMBOLS[inv.currency] || '') + Number(inv.grandTotal || 0).toFixed(2)} {inv.currency}</td>
                     <td>{inv.status}</td>
                     <td>
+                      <button type="button" className="btn btn-secondary btn-sm" aria-label={`Use ${inv.invoiceNumber} as template`} title="Use as template" onClick={() => reuse(inv)}>
+                        <Copy size={14} />
+                      </button>{' '}
                       <button type="button" className="btn btn-secondary btn-sm" aria-label={`Download ${inv.invoiceNumber}`} onClick={() => download(inv)}>
                         <Download size={14} />
                       </button>
