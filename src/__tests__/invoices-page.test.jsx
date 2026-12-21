@@ -67,4 +67,24 @@ describe('InvoicesPage (standard invoice generator)', () => {
     await user.click(screen.getByRole('button', { name: /Create invoice/ }));
     expect(await screen.findByRole('alert')).toHaveTextContent(/at least one line item/);
   });
+
+  it('loads a past invoice into the form as a template', async () => {
+    const past = {
+      _id: 'p1', invoiceNumber: 'INV-0008', currency: 'CAD', taxRate: 13, notes: 'Net 30', termsAndConditions: 'Pay by EFT',
+      senderDetails: { companyName: 'Old Co', gstin: 'TAX1' },
+      customerDetails: { businessName: 'Past Client' },
+      items: [{ description: 'Consulting', quantity: 10, unit: 'Hrs', unitPrice: 100 }],
+    };
+    server.use(http.get(`${API_BASE}/invoices`, () => HttpResponse.json({ success: true, data: [past] })));
+    const user = userEvent.setup();
+    renderPage();
+    await user.click(await screen.findByRole('button', { name: 'Use INV-0008 as template' }));
+    expect(screen.getByLabelText('Company name')).toHaveValue('Old Co');
+    expect(screen.getByLabelText('Client / company name')).toHaveValue('Past Client');
+    expect(screen.getByLabelText('Item 1 description')).toHaveValue('Consulting');
+    expect(screen.getByLabelText('Currency')).toHaveValue('CAD');
+    expect(screen.getByLabelText('Tax rate (%)')).toHaveValue(13);
+    expect(screen.getByLabelText('Payment instructions')).toHaveValue('Pay by EFT');
+    expect(screen.getByLabelText(/Invoice #/)).toHaveValue('');
+  });
 });
